@@ -1,0 +1,21 @@
+package.json
+  s_71161d43e6fadb::t_1ff23a07a61e0b 6,10-12
+vite.config.ts
+  s_71161d43e6fadb::t_3c89f47f1510ac 7
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.5.11",
+  "base_commit_sha": "b2b3e3e3acdf6979c649835596d00887f7786d0a",
+  "prompts": {},
+  "sessions": {
+    "s_71161d43e6fadb": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1d3796c7-d783-44e4-8a2e-c8527f5d197e",
+        "model": "astron-code-latest"
+      },
+      "human_author": "kyrie.guo <kyrie.guo@jtexpress.com>"
+    }
+  }
+}

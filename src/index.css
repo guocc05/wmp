@@ -1,0 +1,112 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg-primary: #0a0a12;
+  --color-bg-secondary: #12121e;
+  --color-bg-tertiary: #1a1a2e;
+  --color-bg-card: #1e1e32;
+  --color-map-land: #2a2a42;
+  --color-map-land-hover: #3a3a58;
+  --color-map-border: #3d3d5c;
+  --color-status-working: #22c55e;
+  --color-status-off: #3b82f6;
+  --color-status-sleep: #6b7280;
+  --color-status-lunch: #f59e0b;
+  --color-status-weekend: #8b5cf6;
+  --color-accent: #3b82f6;
+  --color-accent-success: #22c55e;
+  --color-twilight: #f59e0b;
+
+  --shadow-card: 0 8px 30px rgba(0, 0, 0, 0.4);
+  --shadow-popup: 0 12px 40px rgba(0, 0, 0, 0.5);
+  --shadow-glow: 0 0 20px rgba(59, 130, 246, 0.3);
+
+  --animate-pulse-slow: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --animate-float: float 3s ease-in-out infinite;
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+  }
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans SC", sans-serif;
+  background: #0a0a12;
+  color: #f8fafc;
+  overflow: hidden;
+  user-select: none;
+}
+
+/* 自定义滚动条 */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #1a1a2e;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #3d3d5c;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #4d4d6c;
+}
+
+/* 城市标记动画 */
+@keyframes city-pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.2);
+    opacity: 0.7;
+  }
+}
+
+.city-marker-pulse {
+  animation: city-pulse 2s ease-in-out infinite;
+}
+
+/* 卡片入场动画 */
+@keyframes card-enter {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -100%) translateY(20px) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -100%) translateY(0) scale(1);
+  }
+}
+
+.city-card-enter {
+  animation: card-enter 0.2s ease-out forwards;
+}
+
+/* 推荐面板入场 */
+@keyframes panel-slide {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.panel-enter {
+  animation: panel-slide 0.25s ease-out forwards;
+}
